@@ -29,3 +29,7 @@ The ESP32 scans for nearby Wi-Fi networks at startup and about every 30 seconds.
 Configure the Wi-Fi SSID and password under **ESP32 POC Wi-Fi** in the SDK Configuration Editor or `menuconfig`. The settings are stored in the local `sdkconfig`; do not commit credentials.
 
 The ESP32 connects in station mode and starts an HTTP server advertised through mDNS as `esp32.local`. From a device on the same network, open `http://esp32.local/` to switch the LED on or off. The serial monitor also prints the device's IP address as a fallback if mDNS name resolution is unavailable. The server has no authentication, so use it only on a trusted local network.
+
+The web page also has a brightness slider from 0% to 100%; changes are sent over WebSocket without reloading the page. The physical button continues to toggle the LED. The page source is `main/index.html` and is embedded into the firmware at build time. WebSocket support is enabled automatically by the project configuration.
+
+The LED turns on after the components are initialized. Since Wi-Fi connects asynchronously, this does not indicate that the network connection is ready.
