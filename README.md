@@ -1,0 +1,41 @@
+# ESP Proof of Concepts
+
+## Purpose
+
+This repository contains small, standalone proof-of-concept projects for the ESP32. The goal is to explore the board's hardware and features step by step. We start by controlling an external LED, then add a simple HTTP server to control it.
+
+## Development Board
+
+The board is a **NodeMCU ESP32S** with an **ESP-WROOM-32** module and the original ESP32 chip. It provides 2.4 GHz Wi-Fi and GPIO pins with 3.3 V logic levels.
+
+The external LED will be connected to **GPIO23** in series with a resistor (for example, 220 Ω), then to GND.
+
+### Pinout
+
+The diagram is shown with the USB connector at the bottom. The pin labels are the board pin labels; GPIO numbers are shown for GPIO pins.
+
+![NodeMCU ESP32S pinout, with USB at the bottom](pinouts/nodemcu-esp32s.svg)
+_Note_:
+  - GPIO34–GPIO39 are input-only,
+  - GPIO6–GPIO11 are used by the module's SPI flash and should not be used for other purposes,
+  - Strapping pins can affect boot behavior; use them with care.
+
+
+## Development Environment
+
+- Windows
+- Visual Studio Code with the Espressif ESP-IDF extension
+- ESP-IDF 6.1
+- CMake and Ninja, used by ESP-IDF
+
+The project is built, flashed, and monitored using the ESP-IDF tools in VS Code.
+
+## Create an ESP-IDF Project
+
+1. Close any open folders.
+2. In **ESP-IDF Explorer**, select **New Project Wizard** under **Advanced**.
+3. Select the `sample_project` template from the list and complete the wizard form.
+4. Open the project folder.
+5. Connect the ESP32 board via USB.
+6. In **ESP-IDF Explorer**, select **Select Port to Use** and choose the board's COM port.
+7. Select **Build Project**. After a successful build, select **Flash Device** to upload the project, and then select **Monitor Device** to view the serial output. Alternatively, use **Build, Flash and Monitor** to run all steps together.
