@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="580" viewBox="0 0 1240 580" role="img" aria-labelledby="title description">
+  <title id="title">NodeMCU ESP32S pinout</title>
+  <desc id="description">Pin labels and functions on both sides of the ESP-WROOM-32 development board, with USB at the bottom.</desc>
+  <style>
+    text { font-family: monospace; font-size: 15px; fill: #243333; dominant-baseline: middle; }
+    .left { text-anchor: end; }
+    .pin, .board-label { text-anchor: middle; font-weight: bold; }
+  </style>
+  <rect width="1240" height="700" fill="white"/>
+  <rect x="440" y="14.5" width="360" height="551" rx="20" fill="white" stroke="#243333" stroke-width="2"/>
+  <text x="620" y="284" class="board-label">NodeMCU ESP32S</text>
+  <rect x="595" y="539" width="50" height="25" rx="4" fill="white" stroke="#243333" stroke-width="2"/>
+  <text x="620" y="551.5" text-anchor="middle">USB</text>
+
+  <text y="29"><tspan x="420" class="left">3.3 V power</tspan><tspan x="480" class="pin">3V3</tspan><tspan x="760" class="pin">GND</tspan><tspan x="820">Ground</tspan></text>
+  <text y="58"><tspan x="420" class="left">Reset / enable</tspan><tspan x="480" class="pin">EN</tspan><tspan x="760" class="pin">23</tspan><tspan x="820">SPI MOSI</tspan></text>
+  <text y="87"><tspan x="420" class="left">ADC1_CH0 (VP), RTC, input only</tspan><tspan x="480" class="pin">36</tspan><tspan x="760" class="pin">22</tspan><tspan x="820">SPI SCK; common I2C SCL</tspan></text>
+  <text y="116"><tspan x="420" class="left">ADC1_CH3 (VN), RTC, input only</tspan><tspan x="480" class="pin">39</tspan><tspan x="760" class="pin">1</tspan><tspan x="820">UART0 TX</tspan></text>
+  <text y="145"><tspan x="420" class="left">ADC1_CH6, input only</tspan><tspan x="480" class="pin">34</tspan><tspan x="760" class="pin">3</tspan><tspan x="820">UART0 RX</tspan></text>
+  <text y="174"><tspan x="420" class="left">ADC1_CH7, input only</tspan><tspan x="480" class="pin">35</tspan><tspan x="760" class="pin">21</tspan><tspan x="820">Common I2C SDA</tspan></text>
+  <text y="203"><tspan x="420" class="left">ADC1_CH4, Touch 9, RTC</tspan><tspan x="480" class="pin">32</tspan><tspan x="760" class="pin">GND</tspan><tspan x="820">Ground</tspan></text>
+  <text y="232"><tspan x="420" class="left">ADC1_CH5, Touch 8, RTC</tspan><tspan x="480" class="pin">33</tspan><tspan x="760" class="pin">19</tspan><tspan x="820">SPI MISO</tspan></text>
+  <text y="261"><tspan x="420" class="left">ADC2_CH8, DAC1</tspan><tspan x="480" class="pin">25</tspan><tspan x="760" class="pin">18</tspan><tspan x="820">SPI SCK</tspan></text>
+  <text y="290"><tspan x="420" class="left">ADC2_CH9, DAC2</tspan><tspan x="480" class="pin">26</tspan><tspan x="760" class="pin">5</tspan><tspan x="820">SPI CS; strapping pin</tspan></text>
+  <text y="319"><tspan x="420" class="left">ADC2_CH7, Touch 7, RTC</tspan><tspan x="480" class="pin">27</tspan><tspan x="760" class="pin">17</tspan><tspan x="820">UART2 TX</tspan></text>
+  <text y="348"><tspan x="420" class="left">ADC2_CH6, Touch 6, JTAG</tspan><tspan x="480" class="pin">14</tspan><tspan x="760" class="pin">16</tspan><tspan x="820">UART2 RX</tspan></text>
+  <text y="377"><tspan x="420" class="left">ADC2_CH5, Touch 5, JTAG, strap</tspan><tspan x="480" class="pin">12</tspan><tspan x="760" class="pin">4</tspan><tspan x="820">ADC2_CH0, Touch 0, RTC</tspan></text>
+  <text y="406"><tspan x="420" class="left">Ground</tspan><tspan x="480" class="pin">GND</tspan><tspan x="760" class="pin">0</tspan><tspan x="820">ADC2_CH1, Touch 1, BOOT/strap</tspan></text>
+  <text y="435"><tspan x="420" class="left">ADC2_CH4, Touch 4, JTAG</tspan><tspan x="480" class="pin">13</tspan><tspan x="760" class="pin">2</tspan><tspan x="820">ADC2_CH2, Touch 2, onboard LED, strap</tspan></text>
+  <text y="464"><tspan x="420" class="left">SPI flash: SD2</tspan><tspan x="480" class="pin">9</tspan><tspan x="760" class="pin">15</tspan><tspan x="820">ADC2_CH3, Touch 3, JTAG, strap</tspan></text>
+  <text y="493"><tspan x="420" class="left">SPI flash: SD3</tspan><tspan x="480" class="pin">10</tspan><tspan x="760" class="pin">8</tspan><tspan x="820">SPI flash: SD1</tspan></text>
+  <text y="522"><tspan x="420" class="left">SPI flash: CMD</tspan><tspan x="480" class="pin">11</tspan><tspan x="760" class="pin">7</tspan><tspan x="820">SPI flash: SD0</tspan></text>
+  <text y="551"><tspan x="420" class="left">5 V power</tspan><tspan x="480" class="pin">5V</tspan><tspan x="760" class="pin">6</tspan><tspan x="820">SPI flash: CLK</tspan></text>
+</svg>
