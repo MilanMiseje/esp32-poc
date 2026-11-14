@@ -19,3 +19,7 @@ Connect the external LED between GPIO23 and GND in series with a resistor (for e
 ## Push button
 
 Connect a momentary push button between GPIO27 and GND. The firmware enables the ESP32's internal pull-up, so no external pull-up resistor is needed. Each press toggles the LED, and the input is debounced in software.
+
+## Wi-Fi scanning
+
+The ESP32 scans for nearby Wi-Fi networks at startup and about every 30 seconds. The serial monitor reports the number of networks found and lists up to 20, including each network's SSID, signal strength (RSSI), channel, and whether it is open or secured.
