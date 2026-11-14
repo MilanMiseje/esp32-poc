@@ -12,11 +12,15 @@ The external LED will be connected to **GPIO23** in series with a resistor (for 
 
 Connect a momentary push button between **GPIO27** and GND. The firmware enables the ESP32's internal pull-up for the button input, so no external pull-up resistor is needed. Each press toggles the LED; the input is debounced in software.
 
+The LED turns on when the components have initialized. Wi-Fi connects asynchronously, so this does not indicate that the network connection is ready.
+
 **Wi-Fi and HTTP LED control**
 
 Before building, open **SDK Configuration Editor** or run **menuconfig**. Under **ESP32 POC Wi-Fi**, set the Wi-Fi SSID and password. These settings are kept in the local, git-ignored `sdkconfig`; do not commit credentials.
 
-The ESP32 connects in station mode and advertises its HTTP server with mDNS as `esp32.local`. Once connected, open `http://esp32.local/` from a device on the same network to turn the LED on or off without reloading the page. The serial monitor also prints the device IP address as a fallback if the hotspot or client does not resolve mDNS names. The button continues to work as well. The server has no authentication, so use it only on a trusted local network.
+The ESP32 connects in station mode and advertises its HTTP server with mDNS as `esp32.local`. Once connected, open `http://esp32.local/` from a device on the same network to turn the LED on or off and adjust its brightness without reloading the page. The serial monitor also prints the device IP address as a fallback if the hotspot or client does not resolve mDNS names. The brightness slider sends updates over a WebSocket connection. The button continues to work as well. The server has no authentication, so use it only on a trusted local network.
+
+The control page source is in `main/index.html` and is embedded into the firmware at build time. WebSocket support for the brightness slider is enabled automatically by the project configuration.
 
 ### Pinout
 
