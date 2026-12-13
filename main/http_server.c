@@ -9,6 +9,7 @@
 #include "esp_http_server.h"
 #include "esp_log.h"
 #include "led.h"
+#include "singen.h"
 
 static const char *TAG = "http_server";
 static httpd_handle_t server;
@@ -67,6 +68,30 @@ static esp_err_t brightness_get_handler(httpd_req_t *request)
                                    "Failed to format LED brightness");
     }
 
+    err = httpd_resp_set_type(request, "text/plain");
+    if (err != ESP_OK) {
+        return err;
+    }
+    return httpd_resp_send(request, response, response_length);
+}
+
+static esp_err_t frequency_get_handler(httpd_req_t *request)
+{
+    uint32_t frequency_hz;
+    esp_err_t err = singen_get_frequency(&frequency_hz);
+    if (err != ESP_OK) {
+        ESP_LOGE(TAG, "Failed to get frequency: %s", esp_err_to_name(err));
+        return httpd_resp_send_err(request, HTTPD_500_INTERNAL_SERVER_ERROR,
+                                   "Failed to get frequency");
+    }
+
+    char response[11];
+    const int response_length = snprintf(response, sizeof(response), "%lu",
+                                         (unsigned long)frequency_hz);
+    if (response_length < 0 || (size_t)response_length >= sizeof(response)) {
+        return httpd_resp_send_err(request, HTTPD_500_INTERNAL_SERVER_ERROR,
+                                   "Failed to format frequency");
+    }
     err = httpd_resp_set_type(request, "text/plain");
     if (err != ESP_OK) {
         return err;
@@ -140,6 +165,63 @@ static esp_err_t websocket_handler(httpd_req_t *request)
     return websocket_send_text(request, response, (size_t)response_length);
 }
 
+static esp_err_t frequency_websocket_handler(httpd_req_t *request)
+{
+    httpd_ws_frame_t frame = {0};
+    esp_err_t err = httpd_ws_recv_frame(request, &frame, 0);
+    if (err != ESP_OK) {
+        ESP_LOGE(TAG, "Failed to read frequency WebSocket frame length: %s",
+                 esp_err_to_name(err));
+        return err;
+    }
+    if (frame.len > 16) {
+        ESP_LOGW(TAG, "Frequency WebSocket frame is too large");
+        return ESP_ERR_INVALID_SIZE;
+    }
+
+    uint8_t payload[17] = {0};
+    frame.payload = payload;
+    err = httpd_ws_recv_frame(request, &frame, sizeof(payload) - 1);
+    if (err != ESP_OK) {
+        ESP_LOGE(TAG, "Failed to read frequency WebSocket payload: %s",
+                 esp_err_to_name(err));
+        return err;
+    }
+
+    uint32_t frequency_hz = 0;
+    if (frame.type != HTTPD_WS_TYPE_TEXT || frame.len != 5) {
+        static uint8_t error[] = "ERR:range";
+        return websocket_send_text(request, error, sizeof(error) - 1);
+    }
+    for (size_t i = 0; i < frame.len; i++) {
+        if (payload[i] < '0' || payload[i] > '9') {
+            static uint8_t error[] = "ERR:range";
+            return websocket_send_text(request, error, sizeof(error) - 1);
+        }
+        frequency_hz = frequency_hz * 10U + (uint32_t)(payload[i] - '0');
+    }
+    if (frequency_hz < SINGEN_MIN_FREQUENCY_HZ ||
+        frequency_hz > SINGEN_MAX_FREQUENCY_HZ) {
+        static uint8_t error[] = "ERR:range";
+        return websocket_send_text(request, error, sizeof(error) - 1);
+    }
+
+    err = singen_set_frequency(frequency_hz);
+    if (err != ESP_OK) {
+        ESP_LOGE(TAG, "Failed to set frequency: %s", esp_err_to_name(err));
+        static uint8_t error[] = "ERR:dds";
+        return websocket_send_text(request, error, sizeof(error) - 1);
+    }
+
+    uint8_t response[9];
+    const int response_length = snprintf((char *)response, sizeof(response),
+                                         "OK:%lu", (unsigned long)frequency_hz);
+    if (response_length < 0 || (size_t)response_length >= sizeof(response)) {
+        return ESP_FAIL;
+    }
+    return websocket_send_text(request, response, (size_t)response_length);
+}
+
 static const httpd_uri_t handlers[] = {
     {
         .uri = "/",
@@ -165,6 +247,17 @@ static const httpd_uri_t handlers[] = {
         .uri = "/ws",
         .method = HTTP_GET,
         .handler = websocket_handler,
+        .is_websocket = true,
+    },
+    {
+        .uri = "/dds/frequency",
+        .method = HTTP_GET,
+        .handler = frequency_get_handler,
+    },
+    {
+        .uri = "/ws/frequency",
+        .method = HTTP_GET,
+        .handler = frequency_websocket_handler,
         .is_websocket = true,
     },
 };

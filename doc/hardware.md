@@ -30,6 +30,22 @@ Configure the Wi-Fi SSID and password under **ESP32 POC Wi-Fi** in the SDK Confi
 
 The ESP32 connects in station mode and starts an HTTP server advertised through mDNS as `esp32.local`. From a device on the same network, open `http://esp32.local/` to switch the LED on or off. The serial monitor also prints the device's IP address as a fallback if mDNS name resolution is unavailable. The server has no authentication, so use it only on a trusted local network.
 
-The web page also has a brightness slider from 0% to 100%; changes are sent over WebSocket without reloading the page. The physical button continues to toggle the LED. The page source is `main/index.html` and is embedded into the firmware at build time. WebSocket support is enabled automatically by the project configuration.
+The web page also has a brightness slider from 0% to 100%; changes are sent over WebSocket without reloading the page. The physical button continues to toggle the LED. The page source is `main/index.html` and is embedded into the firmware at build time. WebSocket support for the brightness and frequency sliders is enabled automatically by the project configuration.
 
 The LED turns on after the components are initialized. Since Wi-Fi connects asynchronously, this does not indicate that the network connection is ready.
+
+## AD9850 sine-wave generator
+
+Connect the AD9850 module as follows:
+
+| AD9850 module | ESP32 |
+| --- | --- |
+| RESET | GPIO32 |
+| DATA (D7) | GPIO33 |
+| FQ_UD | GPIO25 |
+| W_CLK | GPIO26 |
+| GND | GND |
+
+![Typical AD9850 module pinout, with oscillator at the bottom](../pinouts/ad9850.svg)
+
+Use the module's sine-wave output. The firmware assumes a 125 MHz reference oscillator. The generator starts at 16,000 Hz, and the web page adjusts it from 16,000 to 20,000 Hz in 1 Hz steps. The setting is not persisted across restarts. Actual output accuracy depends on the reference oscillator.
