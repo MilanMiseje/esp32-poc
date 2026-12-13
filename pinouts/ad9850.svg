@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="700" viewBox="0 0 1240 700" role="img" aria-labelledby="title description">
+  <title id="title">AD9850 module pinout</title>
+  <desc id="description">Typical AD9850 module pinout, with the oscillator at the bottom.</desc>
+  <style>
+    text { font-family: monospace; font-size: 15px; fill: #243333; dominant-baseline: middle; }
+    .left { text-anchor: end; }
+    .pin, .board-label { text-anchor: middle; font-weight: bold; }
+  </style>
+  <rect width="1240" height="700" fill="white"/>
+  <rect x="440" y="20" width="360" height="650" rx="20" fill="white" stroke="#243333" stroke-width="2"/>
+  <text x="620" y="50" class="board-label">AD9850 module</text>
+  <text x="620" y="350" class="board-label">AD9850</text>
+  <rect x="555" y="606" width="130" height="48" rx="4" fill="white" stroke="#243333" stroke-width="2"/>
+  <text x="620" y="621" text-anchor="middle">125 MHz</text>
+  <text x="620" y="640" text-anchor="middle">oscillator</text>
+
+  <text y="135"><tspan x="420" class="left">Ground</tspan><tspan x="480" class="pin">GND</tspan><tspan x="760" class="pin">SINE</tspan><tspan x="820">Sine-wave output</tspan></text>
+  <text y="180"><tspan x="420" class="left">Serial data</tspan><tspan x="480" class="pin">D7</tspan><tspan x="760" class="pin">SINE</tspan><tspan x="820">Sine-wave output</tspan></text>
+  <text y="225"><tspan x="420" class="left">Parallel data</tspan><tspan x="480" class="pin">D6</tspan><tspan x="760" class="pin">SQ</tspan><tspan x="820">Square-wave output</tspan></text>
+  <text y="270"><tspan x="420" class="left">Parallel data</tspan><tspan x="480" class="pin">D5</tspan><tspan x="760" class="pin">SQ</tspan><tspan x="820">Square-wave output</tspan></text>
+  <text y="315"><tspan x="420" class="left">Parallel data</tspan><tspan x="480" class="pin">D4</tspan><tspan x="760" class="pin">GND</tspan><tspan x="820">Ground</tspan></text>
+  <text y="360"><tspan x="420" class="left">Parallel data</tspan><tspan x="480" class="pin">D3</tspan><tspan x="760" class="pin">RESET</tspan><tspan x="820">Reset</tspan></text>
+  <text y="405"><tspan x="420" class="left">Serial mode: low</tspan><tspan x="480" class="pin">D2</tspan><tspan x="760" class="pin">DATA</tspan><tspan x="820">Serial data</tspan></text>
+  <text y="450"><tspan x="420" class="left">Serial mode: high</tspan><tspan x="480" class="pin">D1</tspan><tspan x="760" class="pin">FQ_UD</tspan><tspan x="820">Frequency update</tspan></text>
+  <text y="495"><tspan x="420" class="left">Serial mode: high</tspan><tspan x="480" class="pin">D0</tspan><tspan x="760" class="pin">W_CLK</tspan><tspan x="820">Word load clock</tspan></text>
+  <text y="540"><tspan x="420" class="left">Module supply</tspan><tspan x="480" class="pin">VCC</tspan><tspan x="760" class="pin">VCC</tspan><tspan x="820">Module supply</tspan></text>
+</svg>

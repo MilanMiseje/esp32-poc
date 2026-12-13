@@ -20,7 +20,25 @@ Before building, open **SDK Configuration Editor** or run **menuconfig**. Under 
 
 The ESP32 connects in station mode and advertises its HTTP server with mDNS as `esp32.local`. Once connected, open `http://esp32.local/` from a device on the same network to turn the LED on or off and adjust its brightness without reloading the page. The serial monitor also prints the device IP address as a fallback if the hotspot or client does not resolve mDNS names. The brightness slider sends updates over a WebSocket connection. The button continues to work as well. The server has no authentication, so use it only on a trusted local network.
 
-The control page source is in `main/index.html` and is embedded into the firmware at build time. WebSocket support for the brightness slider is enabled automatically by the project configuration.
+The control page source is in `main/index.html` and is embedded into the firmware at build time. WebSocket support for the brightness and frequency sliders is enabled automatically by the project configuration.
+
+**AD9850 sine-wave generator**
+
+Connect an AD9850 module as follows:
+
+| AD9850 module | ESP32 |
+| --- | --- |
+| RESET | GPIO32 |
+| DATA (D7) | GPIO33 |
+| FQ_UD | GPIO25 |
+| W_CLK | GPIO26 |
+| GND | GND |
+
+![Typical AD9850 module pinout, with oscillator at the bottom](pinouts/ad9850.svg)
+
+Use the module's sine-wave output. The code assumes a 125 MHz reference oscillator. The generator starts at 16,000 Hz and the web page adjusts it from 16,000 to
+20,000 Hz in 1 Hz steps. The setting is not persisted across restarts. Actual
+output accuracy depends on the reference oscillator.
 
 ### Pinout
 
