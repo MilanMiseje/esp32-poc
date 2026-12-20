@@ -49,3 +49,22 @@ Connect the AD9850 module as follows:
 ![Typical AD9850 module pinout, with oscillator at the bottom](../pinouts/ad9850.svg)
 
 Use the module's sine-wave output. The firmware assumes a 125 MHz reference oscillator. The generator starts at 16,000 Hz, and the web page adjusts it from 16,000 to 20,000 Hz in 1 Hz steps. The setting is not persisted across restarts. Actual output accuracy depends on the reference oscillator.
+
+## X9C103S volume control
+
+The X9C103S is a 10 kΩ digital potentiometer used to control the signal level. Its digital control pins connect to the ESP32 as follows:
+
+| X9C103S module | ESP32 |
+| --- | --- |
+| CS | GPIO17 |
+| INC | GPIO16 |
+| U/D | GPIO4 |
+| GND | GND |
+
+Power the module at its specified supply voltage. The module pinout also shows its analog terminals, VL, VW, and VH.
+
+![X9C103S module pinout](../pinouts/x9c103s.svg)
+
+The web page's volume slider sets a target level from 0% to 100%. The target starts at 0% after boot and is not saved across restarts. Changes to the target are smoothed over 400 ms. The signal level follows a repeating two-second envelope: a one-second on phase with a 200 ms attack, 600 ms sustain, and 200 ms release, followed by one second off. The envelope is updated every 10 ms.
+
+![Volume envelope and target-level transition](volume-envelope.svg)

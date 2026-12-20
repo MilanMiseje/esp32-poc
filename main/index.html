@@ -42,23 +42,45 @@
     </p>
     <input id="frequency" type="range" min="16000" max="20000" step="1" value="16000" disabled>
     <p id="frequency-status" aria-live="polite">Načítavam frekvenciu...</p>
+    <h2>Obálka hlasitosti</h2>
+    <p>
+        <label for="volume">
+            Cieľová hlasitosť: <output id="volume-value">0%</output>
+        </label>
+    </p>
+    <input id="volume" type="range" min="0" max="100" step="1" value="0" disabled>
+    <p id="volume-status" aria-live="polite">Načítavam hlasitosť...</p>
     <script>
         const slider = document.getElementById('brightness');
         const brightnessValue = document.getElementById('brightness-value');
         const status = document.getElementById('status');
+        const volume = document.getElementById('volume');
+        const volumeValue = document.getElementById('volume-value');
+        const volumeStatus = document.getElementById('volume-status');
         const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
         const socket = new WebSocket(wsProtocol + '//' + location.host + '/ws');
         let pendingBrightness = null;
+        let pendingVolume = null;
         let sendTimer = null;
+        let volumeTimer = null;
+        let volumeLoaded = false;
 
         socket.addEventListener('open', () => {
             status.textContent = 'WebSocket pripojený.';
+            if (volumeLoaded) volume.disabled = false;
             sendBrightness();
         });
 
         socket.addEventListener('message', event => {
             if (typeof event.data !== 'string') return;
-            if (event.data.startsWith('ERR:')) {
+            if (event.data.startsWith('V:ERR:')) {
+                volumeStatus.textContent = 'Chyba pri nastavovaní hlasitosti: ' + event.data.slice(6);
+            } else if (event.data.startsWith('V:OK:')) {
+                const appliedValue = event.data.slice(5);
+                if (appliedValue === volume.value) {
+                    volumeStatus.textContent = 'Cieľová hlasitosť: ' + appliedValue + '%';
+                }
+            } else if (event.data.startsWith('ERR:')) {
                 status.textContent = 'Chyba pri nastavovaní intenzity: ' + event.data.slice(4);
             } else if (event.data.startsWith('OK:')) {
                 const appliedValue = event.data.slice(3);
@@ -70,10 +92,13 @@
 
         socket.addEventListener('close', () => {
             status.textContent = 'WebSocket je odpojený.';
+            volume.disabled = true;
+            volumeStatus.textContent = 'WebSocket je odpojený.';
         });
 
         socket.addEventListener('error', () => {
             status.textContent = 'Chyba WebSocket spojenia.';
+            volumeStatus.textContent = 'Chyba WebSocket spojenia.';
         });
 
         async function setLed(state) {
@@ -98,6 +123,24 @@
             }
         }
 
+        async function loadVolume() {
+            try {
+                const response = await fetch('/dds/volume');
+                if (!response.ok) throw new Error('HTTP ' + response.status);
+                const value = Number(await response.text());
+                if (!Number.isInteger(value) || value < 0 || value > 100) {
+                    throw new Error('Neplatná hlasitosť');
+                }
+                volume.value = String(value);
+                volumeValue.textContent = value + '%';
+                volumeLoaded = true;
+                volume.disabled = socket.readyState !== WebSocket.OPEN;
+                volumeStatus.textContent = 'Pripravené.';
+            } catch (error) {
+                volumeStatus.textContent = 'Nepodarilo sa načítať hlasitosť: ' + error.message;
+            }
+        }
+
         function sendBrightness() {
             if (pendingBrightness === null || socket.readyState !== WebSocket.OPEN) return;
             if (socket.bufferedAmount > 64) {
@@ -114,6 +157,22 @@
             socket.send(value);
         }
 
+        function sendVolume() {
+            if (pendingVolume === null || socket.readyState !== WebSocket.OPEN) return;
+            if (socket.bufferedAmount > 64) {
+                if (volumeTimer === null) {
+                    volumeTimer = setTimeout(() => {
+                        volumeTimer = null;
+                        sendVolume();
+                    }, 16);
+                }
+                return;
+            }
+            const value = pendingVolume;
+            pendingVolume = null;
+            socket.send('V:' + value);
+        }
+
         slider.addEventListener('input', () => {
             brightnessValue.textContent = slider.value + '%';
             status.textContent = 'Odosielam...';
@@ -121,9 +180,17 @@
             sendBrightness();
         });
 
+        volume.addEventListener('input', () => {
+            volumeValue.textContent = volume.value + '%';
+            volumeStatus.textContent = 'Odosielam...';
+            pendingVolume = volume.value;
+            sendVolume();
+        });
+
         document.getElementById('led-on').addEventListener('click', () => setLed('on'));
         document.getElementById('led-off').addEventListener('click', () => setLed('off'));
         loadBrightness();
+        loadVolume();
 
         const frequency = document.getElementById('frequency');
         const frequencyValue = document.getElementById('frequency-value');

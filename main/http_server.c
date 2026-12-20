@@ -10,6 +10,7 @@
 #include "esp_log.h"
 #include "led.h"
 #include "singen.h"
+#include "volume.h"
 
 static const char *TAG = "http_server";
 static httpd_handle_t server;
@@ -75,6 +76,31 @@ static esp_err_t brightness_get_handler(httpd_req_t *request)
     return httpd_resp_send(request, response, response_length);
 }
 
+static esp_err_t volume_get_handler(httpd_req_t *request)
+{
+    uint8_t percent;
+    esp_err_t err = volume_get(&percent);
+    if (err != ESP_OK) {
+        ESP_LOGE(TAG, "Failed to get volume: %s", esp_err_to_name(err));
+        return httpd_resp_send_err(request, HTTPD_500_INTERNAL_SERVER_ERROR,
+                                   "Failed to get volume");
+    }
+
+    char response[4];
+    const int response_length = snprintf(response, sizeof(response), "%u",
+                                         (unsigned)percent);
+    if (response_length < 0 || (size_t)response_length >= sizeof(response)) {
+        return httpd_resp_send_err(request, HTTPD_500_INTERNAL_SERVER_ERROR,
+                                   "Failed to format volume");
+    }
+
+    err = httpd_resp_set_type(request, "text/plain");
+    if (err != ESP_OK) {
+        return err;
+    }
+    return httpd_resp_send(request, response, response_length);
+}
+
 static esp_err_t frequency_get_handler(httpd_req_t *request)
 {
     uint32_t frequency_hz;
@@ -131,34 +157,56 @@ static esp_err_t websocket_handler(httpd_req_t *request)
         return err;
     }
 
-    if (frame.type != HTTPD_WS_TYPE_TEXT || frame.len == 0 || frame.len > 3) {
+    const bool is_volume = frame.type == HTTPD_WS_TYPE_TEXT && frame.len >= 2 &&
+                           payload[0] == 'V' && payload[1] == ':';
+    const size_t start = is_volume ? 2 : 0;
+    if (frame.type != HTTPD_WS_TYPE_TEXT || frame.len <= start ||
+        frame.len - start > 3) {
+        if (is_volume) {
+            static uint8_t error[] = "V:ERR:range";
+            return websocket_send_text(request, error, sizeof(error) - 1);
+        }
         static uint8_t error[] = "ERR:range";
         return websocket_send_text(request, error, sizeof(error) - 1);
     }
 
     unsigned percent = 0;
-    for (size_t i = 0; i < frame.len; i++) {
+    for (size_t i = start; i < frame.len; i++) {
         if (payload[i] < '0' || payload[i] > '9') {
+            if (is_volume) {
+                static uint8_t error[] = "V:ERR:range";
+                return websocket_send_text(request, error, sizeof(error) - 1);
+            }
             static uint8_t error[] = "ERR:range";
             return websocket_send_text(request, error, sizeof(error) - 1);
         }
         percent = percent * 10U + (unsigned)(payload[i] - '0');
     }
     if (percent > 100) {
+        if (is_volume) {
+            static uint8_t error[] = "V:ERR:range";
+            return websocket_send_text(request, error, sizeof(error) - 1);
+        }
         static uint8_t error[] = "ERR:range";
         return websocket_send_text(request, error, sizeof(error) - 1);
     }
 
-    err = led_set_brightness((uint8_t)percent);
+    err = is_volume ? volume_set((uint8_t)percent)
+                    : led_set_brightness((uint8_t)percent);
     if (err != ESP_OK) {
+        if (is_volume) {
+            ESP_LOGE(TAG, "Failed to set volume: %s", esp_err_to_name(err));
+            static uint8_t error[] = "V:ERR:volume";
+            return websocket_send_text(request, error, sizeof(error) - 1);
+        }
         ESP_LOGE(TAG, "Failed to set LED brightness: %s", esp_err_to_name(err));
         static uint8_t error[] = "ERR:led";
         return websocket_send_text(request, error, sizeof(error) - 1);
     }
 
-    uint8_t response[7];
+    uint8_t response[9];
     const int response_length = snprintf((char *)response, sizeof(response),
-                                         "OK:%u", percent);
+                                         is_volume ? "V:OK:%u" : "OK:%u", percent);
     if (response_length < 0 || (size_t)response_length >= sizeof(response)) {
         return ESP_FAIL;
     }
@@ -253,6 +301,11 @@ static const httpd_uri_t handlers[] = {
         .uri = "/dds/frequency",
         .method = HTTP_GET,
         .handler = frequency_get_handler,
+    },
+    {
+        .uri = "/dds/volume",
+        .method = HTTP_GET,
+        .handler = volume_get_handler,
     },
     {
         .uri = "/ws/frequency",

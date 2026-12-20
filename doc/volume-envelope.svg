@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="850" viewBox="0 0 1000 850" role="img" aria-labelledby="title description">
+  <title id="title">Volume and sine-wave envelope</title>
+  <desc id="description">The first graph shows a two-second envelope with a 200 ms linear attack, 600 ms sustain, 200 ms linear release, and one second off. The second graph shows the separate 400 ms linear transition of the target volume.</desc>
+  <style>
+    text { font-family: sans-serif; fill: #243333; }
+    .title { font-size: 22px; font-weight: bold; }
+    .label { font-size: 15px; }
+    .small { font-size: 13px; fill: #526565; }
+    .definition { font-family: monospace; font-size: 14px; fill: #243333; }
+    .axis { stroke: #243333; stroke-width: 2; }
+    .grid { stroke: #bbc8c8; stroke-width: 1; stroke-dasharray: 5 5; }
+    .signal { fill: none; stroke: #087f8c; stroke-width: 4; stroke-linejoin: round; }
+    .change { fill: none; stroke: #bc5b20; stroke-width: 4; stroke-linejoin: round; }
+  </style>
+  <rect width="1000" height="700" fill="white"/>
+
+  <text x="60" y="42" class="title">Repeating envelope</text>
+  <text x="60" y="68" class="small">Example at 100% target volume; a lower target produces a proportionally lower peak.</text>
+
+  <line x1="100" y1="300" x2="930" y2="300" class="axis"/>
+  <line x1="100" y1="100" x2="100" y2="300" class="axis"/>
+  <line x1="100" y1="100" x2="930" y2="100" class="grid"/>
+  <text x="85" y="304" class="small" text-anchor="end">0%</text>
+  <text x="85" y="104" class="small" text-anchor="end">100%</text>
+  <text x="100" y="91" class="small">VOLUME_MILLI_PERCENT_MAX = 100000</text>
+
+  <line x1="183" y1="100" x2="183" y2="310" class="grid"/>
+  <line x1="432" y1="100" x2="432" y2="310" class="grid"/>
+  <line x1="515" y1="100" x2="515" y2="310" class="grid"/>
+  <line x1="930" y1="100" x2="930" y2="310" class="grid"/>
+
+  <path d="M100 300 L183 100 L432 100 L515 300 L930 300" class="signal"/>
+
+  <text x="307" y="137" class="label" text-anchor="middle">Sustain · 600 ms</text>
+  <text x="722" y="258" class="label" text-anchor="middle">Off</text>
+  <text x="722" y="278" class="small" text-anchor="middle">ENVELOPE_OFF_MS = 1000 ms</text>
+
+  <text x="100" y="330" class="small" text-anchor="middle">0</text>
+  <text x="183" y="330" class="small" text-anchor="middle">200</text>
+  <text x="432" y="330" class="small" text-anchor="middle">800</text>
+  <text x="515" y="330" class="small" text-anchor="middle">1 000</text>
+  <text x="930" y="330" class="small" text-anchor="middle">2,000 ms</text>
+
+  <line x1="100" y1="380" x2="515" y2="380" class="axis"/>
+  <line x1="100" y1="373" x2="100" y2="387" class="axis"/>
+  <line x1="515" y1="373" x2="515" y2="387" class="axis"/>
+  <text x="141" y="350" class="small" text-anchor="middle">ENVELOPE_ATTACK_MS = 200 ms</text>
+  <text x="473" y="350" class="small" text-anchor="middle">ENVELOPE_RELEASE_MS = 200 ms</text>
+  <text x="307" y="401" class="small" text-anchor="middle">ENVELOPE_ON_MS = 1000 ms total</text>
+  <text x="60" y="425" class="small">VOLUME_INITIAL_PERCENT = 0% · ENVELOPE_UPDATE_MS = 10 ms</text>
+
+  <text x="60" y="455" class="title">Target volume change</text>
+  <text x="60" y="481" class="small">A separate linear ramp, independent of the repeating envelope.</text>
+
+  <line x1="140" y1="645" x2="690" y2="645" class="axis"/>
+  <line x1="140" y1="510" x2="140" y2="645" class="axis"/>
+  <line x1="140" y1="510" x2="690" y2="510" class="grid"/>
+  <line x1="690" y1="510" x2="690" y2="655" class="grid"/>
+  <path d="M140 645 L690 510" class="change"/>
+  <text x="125" y="649" class="small" text-anchor="end">current</text>
+  <text x="125" y="514" class="small" text-anchor="end">target</text>
+  <text x="140" y="675" class="small" text-anchor="middle">0</text>
+  <text x="690" y="675" class="small" text-anchor="middle">400 ms</text>
+  <text x="415" y="535" class="label" text-anchor="middle">VOLUME_TRANSITION_MS = 400 ms</text>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="480" viewBox="0 0 1120 480" role="img" aria-labelledby="title description">
+  <title id="title">X9C103S pinout</title>
+  <desc id="description">X9C103S module pinout with five pins on the left and three pins on the right.</desc>
+  <style>
+    text { font-family: monospace; font-size: 15px; fill: #243333; dominant-baseline: middle; }
+    .pin, .board-label { text-anchor: middle; font-weight: bold; }
+  </style>
+  <rect width="1120" height="500" fill="white"/>
+  <rect x="380" y="40" width="360" height="400" rx="18" fill="white" stroke="#243333" stroke-width="2"/>
+
+  <rect x="485" y="155" width="150" height="170" rx="10" fill="white" stroke="#243333" stroke-width="2"/>
+  <text x="560" y="183" class="board-label">X9C103S</text>
+  <line x1="560" y1="220" x2="560" y2="227" stroke="#243333" stroke-width="2"/>
+  <path d="M 560 227 l 14 8 -28 8 28 8 -28 8 28 8 -28 8 14 8" fill="none" stroke="#243333" stroke-width="2"/>
+  <line x1="560" y1="283" x2="560" y2="290" stroke="#243333" stroke-width="2"/>
+  <line x1="525" y1="259" x2="552" y2="259" stroke="#243333" stroke-width="2"/>
+  <path d="M 545 253 L 554 259 L 545 265" fill="none" stroke="#243333" stroke-width="2"/>
+  <text x="560" y="308" class="board-label">10 kΩ</text>
+
+  <text x="420" y="80" class="pin">VCC</text>
+  <text x="420" y="160" class="pin">CS</text>
+  <text x="420" y="240" class="pin">INC</text>
+  <text x="420" y="320" class="pin">U/D</text>
+  <text x="420" y="400" class="pin">GND</text>
+  <text x="700" y="120" class="pin">VL</text>
+  <text x="700" y="240" class="pin">VW</text>
+  <text x="700" y="360" class="pin">VH</text>
+</svg>
