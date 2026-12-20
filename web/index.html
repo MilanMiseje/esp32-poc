@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="sk">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ESP32POC</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="index-page">
+    <details class="menu" id="menu">
+        <summary aria-label="Menu">&#8942;</summary>
+        <nav aria-label="Menu">
+            <a href="/settings">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M4 6h16M4 12h16M4 18h16"/>
+                    <circle cx="8" cy="6" r="2" fill="Canvas"/>
+                    <circle cx="16" cy="12" r="2" fill="Canvas"/>
+                    <circle cx="10" cy="18" r="2" fill="Canvas"/>
+                </svg>
+                Nastavenia
+            </a>
+        </nav>
+    </details>
+    <h1>LED</h1>
+    <button id="led-on" type="button">Zapnúť</button>
+    <button id="led-off" type="button">Vypnúť</button>
+    <p id="status" aria-live="polite">Pripravené</p>
+    <h1>Generátor</h1>
+    <h2>Hlasitosť</h2>
+    <button id="muted" type="button" aria-pressed="false" disabled>Stlmiť</button>
+    <p id="mute-status" aria-live="polite">Načítavam stav stlmenia...</p>
+    <script src="/http-errors.js"></script>
+    <script src="/index.js"></script>
+</body>
+</html>

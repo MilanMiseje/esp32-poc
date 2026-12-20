@@ -50,7 +50,7 @@
   <text x="60" y="425" class="small">VOLUME_INITIAL_PERCENT = 0% · ENVELOPE_UPDATE_MS = 10 ms</text>
 
   <text x="60" y="455" class="title">Target volume change</text>
-  <text x="60" y="481" class="small">A separate linear ramp, independent of the repeating envelope.</text>
+  <text x="60" y="481" class="small">A separate linear ramp for volume changes and mute, independent of the repeating envelope.</text>
 
   <line x1="140" y1="645" x2="690" y2="645" class="axis"/>
   <line x1="140" y1="510" x2="140" y2="645" class="axis"/>

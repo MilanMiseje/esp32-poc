@@ -1,6 +1,7 @@
 #include "button.h"
 #include "http_server.h"
 #include "led.h"
+#include "settings.h"
 #include "singen.h"
 #include "volume.h"
 #include "wifi.h"
@@ -15,6 +16,7 @@
 void app_main(void)
 {
     ESP_ERROR_CHECK(nvs_flash_init());
+    ESP_ERROR_CHECK(settings_init());
     ESP_ERROR_CHECK(led_init());
     ESP_ERROR_CHECK(button_init());
     ESP_ERROR_CHECK(volume_init());

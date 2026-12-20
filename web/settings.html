@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="sk">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Nastavenia</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="settings-page">
+    <h1>Nastavenia</h1>
+    <form id="envelope-form">
+    <section>
+        <h2>Jas</h2>
+        <label for="led-brightness">
+            Jas: <output id="led-brightness-value">100%</output>
+        </label>
+        <input id="led-brightness" name="led_brightness_percent" type="range"
+               min="0" max="100" step="1" value="100" disabled>
+        <p id="led-status" aria-live="polite">Načítavam jas LED...</p>
+    </section>
+    <section>
+        <h2>Signál</h2>
+        <label for="volume">Hlasitosť: <output id="volume-value">0%</output></label>
+        <input id="volume" name="volume_percent" type="range" min="0" max="100" step="1" value="0" disabled>
+        <p id="volume-status" aria-live="polite">Načítavam hlasitosť...</p>
+        <label for="frequency">Frekvencia: <output id="frequency-value">16000 Hz</output></label>
+        <input id="frequency" name="frequency_hz" type="range" min="16000" max="20000" step="1" value="16000" disabled>
+        <p id="frequency-status" aria-live="polite">Načítavam frekvenciu...</p>
+    </section>
+        <label for="attack-ms">Nábeh (ms)</label>
+        <input id="attack-ms" name="attack_ms" type="number" min="0" max="5000" required disabled>
+
+        <label for="on-ms">Celkový čas zapnutia (ms)</label>
+        <input id="on-ms" name="on_ms" type="number" min="1" max="5000" required disabled>
+
+        <p>Výdrž na nastavenej hlasitosti: <output id="sustain-ms">600 ms</output></p>
+
+        <label for="release-ms">Dobeh (ms)</label>
+        <input id="release-ms" name="release_ms" type="number" min="0" max="5000" required disabled>
+
+        <label for="off-ms">Čas vypnutia (ms)</label>
+        <input id="off-ms" name="off_ms" type="number" min="1000" max="60000" required disabled>
+        <p>Zapnutie najviac 5 sekúnd, vypnutie aspoň 1 sekundu kvôli zahrievaniu.</p>
+
+        <p>
+            <button id="back" type="button">Späť</button>
+            <button id="save" type="button">Uložiť</button>
+        </p>
+    </form>
+    <p id="status" aria-live="polite">Načítavam...</p>
+    <p>Zmeny sa používajú priebežne. Uložiť ich zapamätá aj po reštarte.</p>
+    <script src="/http-errors.js"></script>
+    <script src="/settings.js"></script>
+</body>
+</html>

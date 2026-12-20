@@ -4,6 +4,7 @@
 #include "driver/ledc.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/semphr.h"
+#include "settings.h"
 
 #define LED_GPIO GPIO_NUM_23
 #define LEDC_MODE LEDC_LOW_SPEED_MODE
@@ -12,9 +13,8 @@
 #define LEDC_DUTY_RESOLUTION LEDC_TIMER_10_BIT
 #define LEDC_DUTY_MAX ((1U << LEDC_DUTY_RESOLUTION) - 1U)
 #define LEDC_FREQUENCY_HZ 5000
-
 static bool led_is_on;
-static uint8_t led_brightness_percent = 100;
+static uint8_t led_brightness_percent;
 static SemaphoreHandle_t led_mutex;
 
 static esp_err_t led_apply_duty(uint32_t duty)
@@ -34,6 +34,12 @@ static uint32_t led_brightness_to_duty(uint8_t percent)
 
 esp_err_t led_init(void)
 {
+    settings_config_t settings;
+    esp_err_t err = settings_get(&settings);
+    if (err != ESP_OK) {
+        return err;
+    }
+
     led_mutex = xSemaphoreCreateMutex();
     if (led_mutex == NULL) {
         return ESP_ERR_NO_MEM;
@@ -47,7 +53,7 @@ esp_err_t led_init(void)
         .clk_cfg = LEDC_AUTO_CLK,
     };
 
-    esp_err_t err = ledc_timer_config(&timer_config);
+    err = ledc_timer_config(&timer_config);
     if (err != ESP_OK) {
         return err;
     }
@@ -64,7 +70,7 @@ esp_err_t led_init(void)
     err = ledc_channel_config(&channel_config);
     if (err == ESP_OK) {
         led_is_on = false;
-        led_brightness_percent = 100;
+        led_brightness_percent = (uint8_t)settings.led_brightness_percent;
     }
     return err;
 }

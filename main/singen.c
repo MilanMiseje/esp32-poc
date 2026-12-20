@@ -4,6 +4,7 @@
 #include "esp_rom_sys.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/semphr.h"
+#include "settings.h"
 
 #define AD9850_RESET GPIO_NUM_32
 #define AD9850_DATA GPIO_NUM_33
@@ -85,7 +86,11 @@ esp_err_t singen_init(void)
         err = pulse(AD9850_FQ_UD);
     }
     if (err == ESP_OK) {
-        err = singen_set_frequency(SINGEN_MIN_FREQUENCY_HZ);
+        settings_config_t settings;
+        err = settings_get(&settings);
+        if (err == ESP_OK) {
+            err = singen_set_frequency(settings.frequency_hz);
+        }
     }
     return err;
 }
@@ -103,7 +108,7 @@ esp_err_t singen_set_frequency(uint32_t frequency_hz)
         return ESP_ERR_TIMEOUT;
     }
 
-    const esp_err_t err = write_frequency(frequency_hz);
+    esp_err_t err = write_frequency(frequency_hz);
     if (err == ESP_OK) {
         current_frequency_hz = frequency_hz;
     }
@@ -127,3 +132,4 @@ esp_err_t singen_get_frequency(uint32_t *frequency_hz)
     xSemaphoreGive(ad9850_mutex);
     return ESP_OK;
 }
+
